@@ -1,3 +1,7 @@
+import { randomReels, resolveSpin } from './slot.js';
+
+const INITIAL_BUDGET = 100;
+
 export default {
     data() {
         return {
@@ -9,53 +13,31 @@ export default {
             ],
             currentReels: [],
             message: '',
-            budget: 100, // Presupuesto inicial
+            budget: INITIAL_BUDGET,
             costPerSpin: 10, // Costo por tirada
             gameOver: false // Para saber si el juego ha terminado
         };
     },
     methods: {
         spin() {
-            if (this.budget < this.costPerSpin) { //  valida que el coste es mayor al presupuesto
-                this.message = "No tienes suficiente presupuesto";
-                return;
-            }
+            if (this.budget < this.costPerSpin) return;
 
-            this.budget -= this.costPerSpin;// Restar el costo de la tirada
-            this.message = '';
-            const newReels = [];
+            this.currentReels = randomReels(this.reels);
+            const { budget, prize, gameOver } = resolveSpin(this.budget, this.costPerSpin, this.currentReels);
 
-            // Generar 3 imágenes aleatorias
-            for (let i = 0; i < 3; i++) {
-                const randomIndex = Math.floor(Math.random() * this.reels.length);
-                newReels.push(this.reels[randomIndex]);
-            }
-
-            this.currentReels = newReels;
-
-            // Verificar si las 3 imágenes son iguales
-            if (newReels[0].name === newReels[1].name && newReels[1].name === newReels[2].name) {
-                const prize = newReels[0].points * 3;
-                this.budget += prize;
-                this.message = `¡Ganaste! Premio: ${prize} monedas`;
-            } else {
-                // valorar si tiene suficiente presupuesto
-                if (this.budget <= 0) {
-                    this.gameOver = true;
-                } else {
-                    this.message = 'Sigue intentándolo...';
-                }
-            }
+            this.budget = budget;
+            this.gameOver = gameOver;
+            this.message = prize ? `¡Ganaste! Premio: ${prize} monedas` : 'Sigue intentándolo...';
         },
         restartGame() {
-            // Reiniciar el juego
-            this.budget = 100; // Volver a establecer el presupuesto inicial
+            this.budget = INITIAL_BUDGET;
             this.message = '';
             this.gameOver = false;
-            this.spin(); // Empezar con imágenes aleatorias
+            this.currentReels = randomReels(this.reels);
         }
     },
-    mounted() {
-        this.spin(); // Inicializar con imágenes aleatorias
+    created() {
+        // Rodillos de adorno: no cobran ni dan premio.
+        this.currentReels = randomReels(this.reels);
     }
 };

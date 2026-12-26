@@ -1,29 +1,40 @@
 # vue-tragaperras
 
-This template should help get you started developing with Vue 3 in Vite.
+Máquina tragaperras de tres rodillos hecha con Vue 3 y Vite. Se juega con
+monedas ficticias.
 
-## Recommended IDE Setup
+## Reglas
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Se empieza con 100 monedas y cada tirada cuesta 10.
+- Si los tres rodillos coinciden, el premio es el valor del símbolo por 3:
 
-## Customize configuration
+  | Símbolo | Valor | Premio |
+  | --- | --- | --- |
+  | Cereza | 10 | 30 |
+  | Limón | 20 | 60 |
+  | Naranja | 30 | 90 |
+  | Sandía | 50 | 150 |
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- La partida termina cuando no quedan monedas para otra tirada. El botón «X»
+  empieza una nueva.
 
-## Project Setup
+## Puesta en marcha
+
+Requiere Node 24 (ver `.nvmrc`).
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo |
+| `npm test` | Tests con Vitest |
+| `npm run build` | Compila en `dist/`, la carpeta que publica Netlify |
+| `npm run preview` | Sirve la compilación en local |
 
-```sh
-npm run build
-```
+## Estructura
+
+- `src/slot.js`: reglas del juego (rodillos, cobro y premio).
+- `src/App.js` y `src/App.vue`: estado e interfaz.
