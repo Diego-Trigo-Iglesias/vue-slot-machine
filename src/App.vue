@@ -10,13 +10,13 @@
       </div>
     </div>
     
-    <button @click="spin" :disabled="budget <= 0 || gameOver" v-if="!gameOver">Tirar</button>
+    <button @click="spin" :disabled="budget < costPerSpin" v-if="!gameOver">Tirar</button>
     
     <div v-if="message && !gameOver" class="message">{{ message }}</div>
     
     <div v-if="gameOver" class="game-over">
       <p>Has perdido</p>
-      <button @click="restartGame" class="close-btn">X</button>
+      <button @click="restartGame" class="close-btn" aria-label="Jugar de nuevo">X</button>
     </div>
   </div>
 </template>
